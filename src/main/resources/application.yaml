@@ -1,0 +1,32 @@
+server:
+  port: 8081 # 应用服务端口号
+
+spring:
+  application:
+    name: work3 # 应用名称
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver # MySQL 驱动
+    url: jdbc:mysql://localhost:3306/ebank?useSSL=false&serverTimezone=UTC # 数据库连接 URL
+    username: root # 数据库用户名
+    password: 6446530 # 数据库密码
+  jackson:
+    default-property-inclusion: non_null # JSON 序列化时忽略 null 字段
+
+mybatis:
+  mapper-locations: classpath:mapper/*.xml # Mapper XML 文件路径
+  type-aliases-package: com.example.work3.entity # 实体类所在包
+  configuration:
+    map-underscore-to-camel-case: true # 开启下划线转驼峰
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl # 打印 SQL 到控制台
+
+pagehelper:
+  helper-dialect: mysql # 数据库类型为 MySQL
+  reasonable: true # 页码合理化（pageNum <= 0 时自动置为 1）
+  support-methods-arguments: true # 支持从方法参数获取分页参数
+  params: count=countSql # 指定 count 查询的参数名称
+
+logging:
+  level:
+    org.apache.ibatis: DEBUG  # 打印 SQL 语句及参数
+    org.mybatis.spring: WARN  # 隐藏会话管理日志
+    org.springframework.jdbc.datasource.DataSourceTransactionManager: DEBUG # 打印事务提交/回滚日志

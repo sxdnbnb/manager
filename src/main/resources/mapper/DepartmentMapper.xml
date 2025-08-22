@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.work3.mapper.DepartmentMapper">
+
+    <insert id="insertDepartment" parameterType="com.example.work3.entity.Department">
+        INSERT INTO department_info (department_id, department_name)
+        VALUES (#{departmentId}, #{departmentName})
+    </insert>
+
+</mapper>

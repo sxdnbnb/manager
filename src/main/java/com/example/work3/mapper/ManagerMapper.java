@@ -3,7 +3,7 @@ package com.example.work3.mapper;
 import com.example.work3.dto.*;
 import com.example.work3.entity.Manager;
 import org.apache.ibatis.annotations.Mapper;
-import org.apache.ibatis.annotations.Param;
+import org.apache.ibatis.annotations.Select;
 
 import java.util.List;
 

@@ -5,6 +5,7 @@ import com.example.work3.entity.Department;
 import com.example.work3.entity.Manager;
 import com.example.work3.service.ManagerService;
 import com.github.pagehelper.PageInfo;
+import jakarta.annotation.PostConstruct;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -51,7 +52,10 @@ public class ManagerController {
     // 接口5
     @PostMapping("/add")
     public Result addManager(@RequestBody Manager manager) {
-        return managerService.addManager(manager);
+        System.out.println("插入前ID: " + manager.getManagerId());
+        Result result = managerService.addManager(manager);
+        System.out.println("插入后ID: " + manager.getManagerId());
+        return result;
     }
 
     // 插入员工同时插入部门
@@ -64,6 +68,11 @@ public class ManagerController {
             log.error("添加员工及部门失败，事务已回滚", e);
             return Result.fail("添加失败：" + e.getMessage());
         }
+    }
+
+    @PostConstruct
+    public void hello(){
+        System.out.println("初始化完成");
     }
 }
 

@@ -14,6 +14,7 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor
 public class Manager {
+    int managerId; // 自增主键
     String  managerNo; // 工号
     String  managerName; // 姓名
     String  departmentId; // 机构号

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="info">
+    <Properties>
+        <!-- 定义带高亮的日志格式 -->
+        <Property name="LOG_PATTERN">
+            %d{yyyy-MM-dd HH:mm:ss} %highlight{[%t] %-5level} %style{%logger{50}}{cyan} - %msg%n
+        </Property>
+    </Properties>
+
+    <Appenders>
+        <!-- 控制台输出 -->
+        <Console name="Console" target="SYSTEM_OUT" follow="true">
+            <PatternLayout pattern="${LOG_PATTERN}" disableAnsi="false"/>
+        </Console>
+
+        <!-- 数据源相关日志文件输出 -->
+        <RollingFile name="datasource" immediateFlush="true"
+                     fileName="log/datasource/datasource.log"
+                     filePattern="log/datasource/datasource - %d{yyyy-MM-dd HH_mm_ss}.log.gz">
+            <PatternLayout pattern="${LOG_PATTERN}"/>
+            <Policies>
+                <SizeBasedTriggeringPolicy size="20MB"/>
+            </Policies>
+        </RollingFile>
+
+        <!-- 框架相关日志文件输出 -->
+        <RollingFile name="framework" immediateFlush="true"
+                     fileName="log/framework/framework.log"
+                     filePattern="log/framework/framework - %d{yyyy-MM-dd HH_mm_ss}.log.gz">
+            <PatternLayout pattern="${LOG_PATTERN}"/>
+            <Policies>
+                <SizeBasedTriggeringPolicy size="20MB"/>
+            </Policies>
+        </RollingFile>
+    </Appenders>
+
+    <Loggers>
+        <!-- MyBatis SQL日志 -->
+        <Logger name="com.example.work3.mapper" level="DEBUG" additivity="true">
+            <AppenderRef ref="Console"/>
+            <AppenderRef ref="datasource"/>
+        </Logger>
+
+        <!-- MyBatis框架日志 -->
+        <Logger name="org.apache.ibatis" level="DEBUG" additivity="true">
+            <AppenderRef ref="Console"/>
+        </Logger>
+
+        <!-- Spring框架日志 -->
+        <Logger name="org.springframework" level="INFO" additivity="true">
+            <AppenderRef ref="Console"/>
+        </Logger>
+
+        <!-- 根Logger -->
+        <Root level="INFO">
+            <!--<AppenderRef ref="Console"/>-->
+            <AppenderRef ref="framework"/>
+        </Root>
+    </Loggers>
+</Configuration>

@@ -36,24 +36,24 @@
 
     <Loggers>
         <!-- MyBatis SQL日志 -->
-        <Logger name="com.example.work3.mapper" level="DEBUG" additivity="true">
+        <Logger name="com.example.work3.mapper" level="DEBUG" additivity="false">
             <AppenderRef ref="Console"/>
             <AppenderRef ref="datasource"/>
         </Logger>
 
         <!-- MyBatis框架日志 -->
-        <Logger name="org.apache.ibatis" level="DEBUG" additivity="true">
+        <Logger name="org.apache.ibatis" level="DEBUG" additivity="false">
             <AppenderRef ref="Console"/>
         </Logger>
 
         <!-- Spring框架日志 -->
-        <Logger name="org.springframework" level="INFO" additivity="true">
+        <Logger name="org.springframework" level="INFO" additivity="false">
             <AppenderRef ref="Console"/>
         </Logger>
 
         <!-- 根Logger -->
         <Root level="INFO">
-            <!--<AppenderRef ref="Console"/>-->
+            <AppenderRef ref="Console"/>
             <AppenderRef ref="framework"/>
         </Root>
     </Loggers>

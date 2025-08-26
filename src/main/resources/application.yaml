@@ -1,9 +1,39 @@
 server:
   port: 8081 # 应用服务端口号
+  servlet:
+    context-path: /${spring.application.name}
 
 spring:
   application:
-    name: work3 # 应用名称
+    name: manager-service # 应用名称
+  cloud:
+    consul:
+      host: 127.0.0.1  # Consul 服务器地址
+      port: 8500       # Consul 默认端口
+      # 服务发现配置
+      discovery:
+        # 服务注册
+        register: true
+        # 使用IP注册而不是主机名（容器化部署推荐）
+        prefer-ip-address: true
+        # 服务名称
+        service-name: ${spring.application.name}
+        # 实例ID（确保唯一性）
+        instance-id: ${spring.application.name}-${server.port}
+        # 健康检查配置
+        health-check-path: /actuator/health
+        health-check-interval: 15s
+        health-check-timeout: 10s
+        health-check-critical-timeout: 30s
+        # 心跳配置
+        heartbeat:
+          enabled: true
+    openfeign:
+      client:
+        config:
+          default:
+            connect-timeout: 5000   # 连接超时 5s
+            read-timeout: 10000     # 读取超时 10s
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver # MySQL 驱动
     url: jdbc:mysql://localhost:3306/ebank?useSSL=false&serverTimezone=UTC # 数据库连接 URL

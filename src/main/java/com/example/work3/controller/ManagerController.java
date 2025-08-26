@@ -3,12 +3,15 @@ package com.example.work3.controller;
 import com.example.work3.dto.*;
 import com.example.work3.entity.Department;
 import com.example.work3.entity.Manager;
+import com.example.work3.feign.DepartFeignClient;
 import com.example.work3.service.ManagerService;
 import com.github.pagehelper.PageInfo;
 import jakarta.annotation.PostConstruct;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.HashMap;
 
 /**
  * @version 1.0
@@ -23,6 +26,9 @@ public class ManagerController {
     @Autowired
     private ManagerService managerService;
 
+    @Autowired
+    private DepartFeignClient departFeignClient;
+
     // 接口1
     @PostMapping("/query")
     public Result queryManagers(@RequestBody ManagerRequestDTO dto) {
@@ -34,6 +40,9 @@ public class ManagerController {
     @PostMapping("/queryByDepartments")
     public Result queryManagersByDepartments(@RequestBody ManagerRequestDTO dto) {
         PageResult<Manager> pageResult = managerService.queryByDepartments(dto);
+        System.out.println(pageResult);
+        Result department = departFeignClient.queryDepartById(dto.getDepartmentId());
+        System.out.println(department.getData());
         return Result.ok(pageResult);
     }
 
@@ -70,9 +79,5 @@ public class ManagerController {
         }
     }
 
-    @PostConstruct
-    public void hello(){
-        System.out.println("初始化完成");
-    }
 }
 
